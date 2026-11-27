@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExamenP2HernandezVillacisToapantaAizaga.MainPage"
+             Title="Catálogo Mágico"
+             BackgroundColor="{StaticResource MagNoche}">
+
+    <ContentPage.Resources>
+        <!-- ===== Colores del mundo mágico ===== -->
+        <Color x:Key="MagNoche">#1A1033</Color>
+        <Color x:Key="MagPanel">#2A1747</Color>
+        <Color x:Key="MagGranate">#740001</Color>
+        <Color x:Key="MagOro">#D3A625</Color>
+        <Color x:Key="MagPergamino">#F3E5C0</Color>
+        <Color x:Key="MagPlata">#AAAAAA</Color>
+
+        <!-- ===== Estilos para Label ===== -->
+        <Style x:Key="MagDecor" TargetType="Label">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="MagTitulo" TargetType="Label">
+            <Setter Property="FontSize" Value="26" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{StaticResource MagOro}" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="MagSubtitulo" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontAttributes" Value="Italic" />
+            <Setter Property="TextColor" Value="{StaticResource MagPergamino}" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="MagLema" TargetType="Label">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontAttributes" Value="Italic" />
+            <Setter Property="TextColor" Value="{StaticResource MagPlata}" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+
+        <!-- ===== Estilo para el ListView ===== -->
+        <Style x:Key="MagLista" TargetType="ListView">
+            <Setter Property="BackgroundColor" Value="{StaticResource MagPanel}" />
+            <Setter Property="SeparatorColor" Value="{StaticResource MagOro}" />
+            <Setter Property="HasUnevenRows" Value="True" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto"
+          Padding="16" RowSpacing="10">
+        <!-- Fila 0: decoración (STATELESS: solo muestra) -->
+        <Label Grid.Row="0"
+               Text="🪄 ⚡ 🔮 ⚡ 🪄"
+               Style="{StaticResource MagDecor}" />
+
+        <!-- Fila 1: título superior pedido por el examen -->
+        <Label Grid.Row="1"
+               Text="Catálogo Mágico: Hechiceros y Reliquias"
+               Style="{StaticResource MagTitulo}" />
+
+        <!-- Fila 2: instrucción para el usuario -->
+        <Label Grid.Row="2"
+               Text="Toca un hechicero o una reliquia para conocerlo"
+               Style="{StaticResource MagSubtitulo}" />
+
+        <!-- Fila 3: ListView (STATEFUL: guarda el elemento seleccionado) -->
+        <ListView Grid.Row="3"
+                  x:Name="lvCatalogo"
+                  Style="{StaticResource MagLista}"
+                  ItemTapped="lvCatalogo_ItemTapped">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <!-- Text = Name, Detail = Description del objeto Producto -->
+                    <TextCell Text="{Binding Name}"
+                              Detail="{Binding Description}"
+                              TextColor="{StaticResource MagOro}"
+                              DetailColor="{StaticResource MagPergamino}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- Fila 4: lema de la escuela -->
+        <Label Grid.Row="4"
+               Text="Draco dormiens nunquam titillandus"
+               Style="{StaticResource MagLema}" />
+    </Grid>
+</ContentPage>
